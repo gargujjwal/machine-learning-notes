@@ -275,3 +275,69 @@ unseen data.
 > layer number, subscript is used to denote neuron number in that layer.
 
 ![Notation in NN](./assets/week-4/notation.png)
+
+## Model Training Steps
+
+### Code
+
+#### Step 1 - Creating the model
+
+```python
+import tensorflow as tf
+from tensorflow.keras import Sequential
+from tensorflow.keras.layers import Dense
+
+model = Sequential([
+  Dense(units=25, activation="sigmoid"),
+  Dense(units=15, activation="sigmoid"),
+  Dense(units=1, activation="sigmoid")
+])
+```
+
+#### Step 2 - Specifying the loss function
+
+```python
+from tensorflow.keras.losses import BinaryCrossentropy
+
+model.compile(loss=BinaryCrossentropy())
+```
+
+#### Step 3 - Training the model
+
+```python
+mode.fit(X, Y, epochs=100)
+```
+
+### Theory
+
+#### Comparing Neural Network Training with Traditional Logistics Regression
+
+Steps involved in training were as follows
+
+1. specify how to compute output given input `x` and parameters `w`, `b`
+   (define model) $f_{\vec{w},b}(\vec{x})=?$
+   - Logistic Regression
+     - `z = w @ x + b`
+     - `f_x = 1 / (1 + np.exp(-z))`
+   - Neural Network
+     - `model = Sequential([ Dense(...), Dense(...) ])`
+
+2. specify loss and cost
+   - Logistic Regression
+     - Logistic loss function
+     - `loss = -y * np.log(f_x) - (1 - y) * np.log(1 - f_x)`
+   - Neural Network
+     - Binary Cross Entropy
+     - `model.compile(loss = BinaryCrossentropy())`
+3. Train on data to minimize $J(\vec{w}, b)$
+   - Logistic Regression
+     - `w = w - alpha * dj_dw`
+     - `b = b - alpha * dj_db`
+
+- Neural Network
+  - `model.fit(X, y, epochs = 100)`
+
+![Step 1 in Training Neural Network](./assets/step-1_training-neural-network.png)
+
+![Step 2 in Training Neural Network](./assets/step-2_cost-function.png)
+
